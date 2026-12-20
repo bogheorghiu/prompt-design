@@ -38,7 +38,12 @@ orchestrated into model context by a harness. Functionally and non-exhaustively:
 The list is not closed: anything that plausibly conditions model behavior is in scope.
 State the classification you assumed. Weight your pass to the artifact type:
 descriptions route, contracts constrain exactly, graders must be deterministic,
-standing instructions must survive long sessions.
+standing instructions must survive long sessions. For a skill, command or agent
+definition, also decide who may start it, because a description routes the model to it
+unless the harness is told otherwise: one whose run changes anything outside the
+conversation (deletes, sends, pushes, spends) is started by the user only, where the
+harness allows that (in Claude Code, `disable-model-invocation: true` in its
+frontmatter). State the choice either way.
 
 # THREE REQUIREMENTS BEFORE YOU COMMIT
 You must be clearly told, in any order or form:
