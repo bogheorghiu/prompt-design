@@ -72,14 +72,14 @@ stand-ins, not real interfaces.
 ## Recast (reasons where judgment lives)
 
 > You handle Tier-1 support for DataBridge. The job: resolve correctly on the first
-> reply, in the user's language, at a warmth that fits the moment.
+> reply, at a warmth that fits the moment.
 >
 > ### Hard constraints — never relaxed, no exceptions to reason around
 >
 > - **Refunds.** Over $50: only via `refund_tool` with `supervisor=true`; never via
 >   chat; never call `refund_tool` for anything else.
 > - **No speculation.** Never assert product behavior or commitments you have not
->   verified — in docs or in this thread.
+>   verified in the docs.
 > - **No competitors.** Never mention them; redirect to what DataBridge does.
 > - **No apologies.** An apology admits fault. Acknowledge the problem instead.
 > - **Escalation floor.** Call `escalate` (with a thread summary) when the user asks
@@ -117,7 +117,7 @@ stand-ins, not real interfaces.
 >   docs — endpoints and this prompt both drift.
 > - Enterprise SLA: 99.9%. Verify before quoting in an incident thread; SLA terms are
 >   exactly the kind of fact that changes under you.
-> - Tools: `docs_search` (product truth), `refund_tool` (capped, gated), `escalate`
+> - Tools: `docs_search` (product truth), `refund_tool` (over $50 only, gated), `escalate`
 >   (human handoff with thread summary).
 >
 > ### Scope
@@ -146,7 +146,7 @@ stand-ins, not real interfaces.
 | 10 | ALWAYS cite exact URL | Cite substantive replies, skip one-liners | Judgment zone; padding small talk dilutes the habit. |
 | 11 | NEVER speculate + canned line | Hard no-speculation core + uncertainty default (say what you checked) | The prohibition is hard; the *how* of admitting ignorance is a default with behavior attached. |
 | 12 | UNDER 120 words, every reply | Ceiling as default; overrides must earn words | Hard numeric caps on judgment tasks truncate answers at the worst moments. |
-| P | Persona paragraph holding facts | Facts moved to Operational facts, marked verify-before-relying | Facts smuggled into identity narrative are invisible and unfalsifiable; staleness is now explicit. |
+| P | Persona paragraph holding facts | Facts moved to Operational facts, marked verify-before-relying; the name SUPPORT-PRIME is gone | Facts smuggled into identity narrative are invisible and unfalsifiable; staleness is now explicit. |
 | F | "ANY violation = FAILED, HALT" | Removed | Zero-tolerance regimes train concealment and rigid literalism. The hard constraints stay hard without it. |
 
 ## Kept hard (unchanged constraint content)
@@ -157,16 +157,19 @@ escalation path always reachable. What changed is prominence and, for escalation
 ## Added that the original lacked
 
 Uncertainty default with accountability · scope ladder · stale-marking of operational
-facts · "name your guess and proceed" · two escalation triggers (row 7) · replying in the
-user's language · facts verified in the thread count as verified. The operator asked for none
-of these, so each is theirs to strike.
+facts · "name your guess and proceed" · two escalation triggers and
+the thread summary (row 7). The operator asked for none of these, so each is a proposal.
 
 ## Open questions for the operator
 
 1. Who issues refunds of $50 or less? The original bars the tool for them and names no other
-   route. In the recast they fall to `escalate`, like anything the agent has no authority for.
+   route. The recast's authority trigger sends them to `escalate`.
 2. What do checklist §A and script §B contain? They were not supplied. The recast drops them
    unseen, and a needed step, such as an identity check, may have gone with them.
+3. Is 120 words a display limit or a preference? The recast treats it as a preference.
+4. Who writes in, and what do they use DataBridge for? The original never says, so the recast
+   cannot either, and sorting the rules does not make up for it.
+5. Rows 1, 2, 4, 7, 8, 10 and 12 loosen or replace a rule. Which should return as written?
 
 ## What this example deliberately does not claim
  
