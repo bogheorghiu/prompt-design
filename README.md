@@ -13,9 +13,8 @@ measured is under Evidence.
 
 - **It asks for what changes the answer.** If the target model, how the prompt is delivered (one
   chat turn, a standing system prompt, an agent in a loop), or the objective is missing, it is told
-  to ask before committing to a design. In testing it sometimes asked and sometimes stated its
-  assumptions openly and delivered anyway. When no person is there to answer, it proceeds on the
-  most defensible reading and logs every assumption.
+  to ask, and to send a first draft with the question so you can see what your answer changes. When
+  no person is there to answer, it proceeds on the most defensible reading and logs every assumption.
 - **It repairs from the actual failure.** Paste the prompt and the outputs that went wrong; it
   locates the instruction that produced them and patches that, instead of rewriting from scratch.
 - **It keeps the artifact's own format** (YAML frontmatter stays YAML, a JSON contract stays a
