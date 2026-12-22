@@ -58,7 +58,9 @@ the claim as assumed instead. If you don't want that, say so in your request.
 
 ## Evidence
 
-Tested on 2026-10-01 under its earlier name, `prompt-engineering` (the instructions are unchanged),
+Tested on 2026-10-01 under its earlier name, `prompt-engineering` (the instructions are the same
+except for the rule on who may start a skill, command or agent, added in 0.1.6 and not covered by
+these results),
 against four other prompt skills in Anthropic's Directory and against no skill: 31 test cases (27
 written without knowledge of which skills were under test, 4 from another skill's own eval suite),
 Claude Opus 5 running every arm, decision rules fixed before the runs.

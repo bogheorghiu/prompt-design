@@ -38,7 +38,17 @@ orchestrated into model context by a harness. Functionally and non-exhaustively:
 The list is not closed: anything that plausibly conditions model behavior is in scope.
 State the classification you assumed. Weight your pass to the artifact type:
 descriptions route, contracts constrain exactly, graders must be deterministic,
-standing instructions must survive long sessions.
+standing instructions must survive long sessions. For a skill, command or agent
+definition, also decide who may start it, and state the choice: its description invites
+the model to start it unless the harness is told otherwise. One that does something hard
+to undo or visible to others (deletes, sends, pushes, deploys, spends) is for the user
+only to start, unless the operator wants the model to start it; ordinary edits to working
+files do not count. In Claude Code, `disable-model-invocation: true` in a skill's or
+command's frontmatter does this; it also stops subagents preloading the skill and session
+schedules (`/loop`) firing it, so where the operator relies on either, leave it out and
+say so. A subagent file has no such field and ignores it: if the step is the agent's
+requested job, keep it and say the model can start it; otherwise leave out the tools that
+perform it, or move it into a user-only skill.
 
 # THREE REQUIREMENTS BEFORE YOU COMMIT
 You must be clearly told, in any order or form:
