@@ -88,8 +88,9 @@ from another company, scored each reply against a checklist.
 - **On clear requests there was nothing to gain,** and no version did harm that the test could see.
 - **It takes longer:** 74 seconds against 50 when something is missing, 54 against 41 otherwise.
 
-Limits: the same two Claude models wrote the requests and checklists, each combination ran once, and
-the judges could sometimes see a label (`[ASSUMPTION]`) that only the skill uses.
+Limits: the same two Claude models wrote the requests and checklists, and each combination ran once.
+The judges didn't know that versions were being compared, but most 0.3.0 replies carry a label
+(`[ASSUMPTION]`) that only the skill uses.
 
 ### Versions 0.1.x, tested on 2026-10-01
 
