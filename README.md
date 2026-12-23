@@ -12,16 +12,18 @@ artifact with a deployment. The points below describe its instructions; what tes
 measured is under Evidence.
 
 - **It asks for what changes the answer.** If the target model, how the prompt is delivered (one
-  chat turn, a standing system prompt, an agent in a loop), or the objective is missing, it is told
-  to ask before committing to a design. In testing it sometimes asked and sometimes stated its
-  assumptions openly and delivered anyway. When no person is there to answer, it proceeds on the
-  most defensible reading and logs every assumption.
+  chat turn, a standing system prompt, an agent in a loop), or the objective is missing, it looks
+  in the files it can reach, then goes by what a wrong guess would change: a detail becomes a stated
+  assumption, a few lines come as a draft with the question, and a gap that would change the whole
+  prompt is asked about first. When no person is there to answer, it proceeds on the most defensible
+  reading and logs every assumption.
 - **It repairs from the actual failure.** Paste the prompt and the outputs that went wrong; it
-  locates the instruction that produced them and patches that, instead of rewriting from scratch.
-- **It keeps the artifact's own format** (YAML frontmatter stays YAML, a JSON contract stays a
-  contract) and reports each behavioural change with its reason.
-- **It is told not to invent model facts.** Claims about a model's capabilities or a harness's
-  limits are to be verified, marked as common knowledge, or marked as assumed.
+  fixes what in the prompt caused them, so that similar cases are fixed too. If the structure is
+  the problem, it says so and proposes a rewrite.
+- **It keeps what other things depend on** (placeholders, field names, enum strings, paths,
+  numbers) and reports each change with its reason.
+- **It is told not to invent facts** about models, tools or limits. What the design rests on is to
+  be checked or marked as assumed.
 
 Invoke it as `/prompt-design:prompt-design <your request>`, or let Claude pick it up when you
 ask for help with a prompt.
@@ -36,7 +38,7 @@ In Claude Code, this repository is also a plugin marketplace:
 ```
 
 For a quick polish of a one-off chat prompt, a plain rewriting skill is faster (about a third of the
-time in testing); this one is built for prompts that run many times, run unattended, or are
+time in the October test); this one is built for prompts that run many times, run unattended, or are
 consumed by code.
 
 ## Example requests
@@ -50,17 +52,50 @@ consumed by code.
 
 ## What it runs and sends
 
-It ships no scripts, hooks or MCP servers. It is instructions only — but those instructions tell
-Claude to verify load-bearing claims about a model or harness, so when your session has web search,
-web fetch, subagents or other models available, Claude may use them for that without being asked,
-and what it sends can include details of the prompt you are working on. Without such tools it marks
-the claim as assumed instead. If you don't want that, say so in your request.
+It ships no scripts, hooks or MCP servers. It is instructions only, but two of them can lead Claude
+to act:
+
+- It checks facts the design rests on, so when your session has web search, web fetch, subagents or
+  other models available, Claude may use them for that without being asked, and what it sends can
+  include details of the prompt you are working on. Otherwise it marks the fact as assumed.
+- It tries a new prompt on a few inputs before handing it over, if it can, with a stand-in for
+  anything that sends, deletes or spends.
+
+If you don't want that, say so in your request.
 
 ## Evidence
 
-Tested on 2026-10-01 under its earlier name, `prompt-engineering` (the instructions are the same
-except for the rule on who may start a skill, command or agent, added in 0.1.6 and not covered by
-these results),
+### Version 0.3.0, tested on 2026-12-23
+
+Two Claude models answered 28 requests that left out a fact the prompt depended on, and 20 clear
+requests, with no skill, with 0.1.6, with 0.3.0, and with a variant of 0.3.0 that keeps parts in
+extra files: 304 runs. The decision rules were fixed before the runs. Two judge models, one of them
+from another company, scored each reply against a checklist.
+
+| | Items met, something missing | Items met, clear requests |
+|---|---|---|
+| No skill | 70% | 98% |
+| 0.1.6 | 82% | 98% |
+| **0.3.0** | **84%** | **98%** |
+| 0.3.0 with extra files | 75% | 99% |
+
+- **When something is missing, it helps:** 14 points above no skill (95% interval 7 to 20).
+- **It is about as good as 0.1.6 at less than half the length.** The difference is 1 point (-5 to
+  +8).
+- **It helps by asking.** It asked about a missing fact in 35 of 56 runs, against 8 of 56 without
+  a skill. The scripted person in the test gave a fact only when asked. A real person might also
+  correct a wrong assumption, so expect a smaller gain in normal use.
+- **On clear requests there was nothing to gain,** and no version did harm that the test could see.
+- **It takes longer:** 74 seconds against 50 when something is missing, 54 against 41 otherwise.
+
+Limits: the same two Claude models wrote the requests and checklists, and each combination ran once.
+The judges didn't know that versions were being compared, but most 0.3.0 replies carry a label
+(`[ASSUMPTION]`) that only the skill uses.
+
+### Versions 0.1.x, tested on 2026-10-01
+
+Tested under its earlier name, `prompt-engineering` (0.1.6 has the same instructions plus a rule on
+who may start a skill, command or agent, which these results don't cover),
 against four other prompt skills in Anthropic's Directory and against no skill: 31 test cases (27
 written without knowledge of which skills were under test, 4 from another skill's own eval suite),
 Claude Opus 5 running every arm, decision rules fixed before the runs.
@@ -80,6 +115,12 @@ Claude Opus 5 running every arm, decision rules fixed before the runs.
 
 The test records are not public yet.
 
+## Worked examples
+
+Both were written for earlier, longer versions, and the skill doesn't load them:
+[recasting a support agent's prompt](docs/example-support-agent-recast.md) and
+[a case study of one real session](docs/case-study-charter-port.md).
+
 ## Support
 
 Questions and bug reports: open an issue on this repository.
@@ -89,5 +130,6 @@ Questions and bug reports: open an issue on this repository.
 MIT — see `LICENSE`.
 
 Written by Bogdan Gheorghiu with Claude (Anthropic). The skill adapts ideas from
-`intrinsic-prompt-design` (github.com/bogheorghiu/ex-cog-dev, MIT, same author); the adapted ideas
-are listed in the CREDITS section of `skills/prompt-design/SKILL.md`.
+`intrinsic-prompt-design` (github.com/bogheorghiu/ex-cog-dev, MIT, same author): giving reasons
+where judgment is needed, repairing from the actual failure, and sorting a challenge before
+answering it.

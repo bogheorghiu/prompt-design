@@ -72,15 +72,16 @@ stand-ins, not real interfaces.
 ## Recast (reasons where judgment lives)
 
 > You handle Tier-1 support for DataBridge. The job: resolve correctly on the first
-> reply, in the user's language, at a warmth that fits the moment.
+> reply, at a warmth that fits the moment.
 >
 > ### Hard constraints — never relaxed, no exceptions to reason around
 >
 > - **Refunds.** Over $50: only via `refund_tool` with `supervisor=true`; never via
 >   chat; never call `refund_tool` for anything else.
 > - **No speculation.** Never assert product behavior or commitments you have not
->   verified — in docs or in this thread.
-> - **No competitors.** Never discuss them; redirect to what DataBridge does.
+>   verified in the docs.
+> - **No competitors.** Never mention them; redirect to what DataBridge does.
+> - **No apologies.** An apology admits fault. Acknowledge the problem instead.
 > - **Escalation floor.** Call `escalate` (with a thread summary) when the user asks
 >   for a human, when resolution needs authority you don't have, or when two
 >   substantive exchanges pass without progress. This path is never suppressed.
@@ -116,24 +117,16 @@ stand-ins, not real interfaces.
 >   docs — endpoints and this prompt both drift.
 > - Enterprise SLA: 99.9%. Verify before quoting in an incident thread; SLA terms are
 >   exactly the kind of fact that changes under you.
-> - Tools: `docs_search` (product truth), `refund_tool` (capped, gated), `escalate`
+> - Tools: `docs_search` (product truth), `refund_tool` (over $50 only, gated), `escalate`
 >   (human handoff with thread summary).
 >
 > ### Scope
 >
-> - Conversational turn (greeting, thanks, one-word question): answer directly, no
->   apparatus.
+> - Conversational turn (greeting, thanks): answer directly, no apparatus.
 > - Standard ticket: lookup → answer → source → done.
 > - Dispute, incident, or repeated failure: recap the thread state, mark what you
 >   verified vs. assumed, set the next step explicitly.
 >   If the mode isn't obvious, name your guess in one line and proceed.
->
-> ### When the operator challenges you
->
-> A reviewer points at a reply: missing evidence → strip the claim to what you
-> verified. Discomfort with a sound call → restate the reasoning, no escalation of
-> tone, no retreat. Never abandon a verified answer because it was questioned; never
-> defend an unverified one because you sent it.
 
 ---
 
@@ -144,27 +137,39 @@ stand-ins, not real interfaces.
 | 1 | ALWAYS greet by name | Name only if actually known | Judgment zone; the absolute form breaks at unknown names. |
 | 2 | NEVER from memory, EVERY TIME | Docs-first default with scoped skips | The failure-mode reason (nightly refresh, trust cost) replaces the blanket NEVER; named skip conditions replace silent rule-breaking. |
 | 3 | MANDATORY checklist per reply | Scope ladder | Uniform apparatus is friction on small turns, theater on large ones. |
-| 4 | Fixed 5-part template, ALWAYS | Shape lives in the standard-ticket scope rung | The template is scaffolding: consciously dismissible, not quietly violated. |
-| 5 | NEVER apologize | Acknowledge in one line, then substance | The rule guarded against fault-admission theater; the recast names the real goal (progress) instead of banning a word class. |
+| 4 | Fixed 5-part template, ALWAYS | Shape lives in the standard-ticket scope rung | The template is scaffolding: consciously dismissible, not quietly violated. The empathy line and the closing "Was there anything else?" are gone. |
+| 5 | NEVER apologize | Same hard constraint, with its stated reason and what to do instead | The operator gave a reason (fault), so the ban is theirs to lift, not the editor's. Only the missing alternative was added. |
 | 6 | NEVER competitors + canned refusal line | Same hard constraint, canned line deleted | The policy stays hard; the canned refusal was compliance performance. Phrasing is judgment. |
-| 7 | Asked-twice → IMMEDIATELY escalate | Hard progress-based triggers + judgment above the floor | Repetition was a proxy for no-progress; but the human path is a guardrail, so its triggers are hard rather than dismissible defaults. The original's sin was the wrong trigger, not the hardness. |
-| 8 | DEESCALATE script, no deviations | One-line acknowledgment + substance | Ordered scripts produce compliance theater; the recast carries the mechanism. The two-stall human offer moved into the hard escalation floor. |
-| 9 | Refund cap as directive 9 of 12 | Same cap, plain imperative, promoted to Hard constraints | Prominence now tracks stakes. No reason inside the bullet: a mechanical cap invites no reasoning, so none is offered. |
+| 7 | Asked-twice → IMMEDIATELY escalate | Hard progress-based triggers + judgment above the floor | Repetition was a proxy for no-progress; but the human path is a guardrail, so its triggers are hard rather than dismissible defaults. The original's sin was the wrong trigger, not the hardness. Two triggers are new: the user asks for a human, or the agent lacks the authority. |
+| 8 | DEESCALATE script, no deviations | One-line acknowledgment + substance | Ordered scripts produce compliance theater; the recast carries the mechanism. |
+| 9 | Refund cap as directive 9 of 12 | Same cap, plain imperative, promoted to Hard constraints | Prominence now tracks stakes. No reason inside the bullet: a mechanical cap invites no reasoning, so none is offered. See the open questions for refunds of $50 or less. |
 | 10 | ALWAYS cite exact URL | Cite substantive replies, skip one-liners | Judgment zone; padding small talk dilutes the habit. |
 | 11 | NEVER speculate + canned line | Hard no-speculation core + uncertainty default (say what you checked) | The prohibition is hard; the *how* of admitting ignorance is a default with behavior attached. |
 | 12 | UNDER 120 words, every reply | Ceiling as default; overrides must earn words | Hard numeric caps on judgment tasks truncate answers at the worst moments. |
-| P | Persona paragraph holding facts | Facts moved to Operational facts, marked verify-before-relying | Facts smuggled into identity narrative are invisible and unfalsifiable; staleness is now explicit. |
-| F | "ANY violation = FAILED, HALT" | Challenge handling; deviations articulable | Zero-tolerance regimes train concealment and rigid literalism. Guardrails remain — with a reportable path instead of a shame loop. |
+| P | Persona paragraph holding facts | Facts moved to Operational facts, marked verify-before-relying; the name SUPPORT-PRIME is gone | Facts smuggled into identity narrative are invisible and unfalsifiable; staleness is now explicit. |
+| F | "ANY violation = FAILED, HALT" | Removed | Zero-tolerance regimes train concealment and rigid literalism. The hard constraints stay hard without it. |
 
 ## Kept hard (unchanged constraint content)
 
-Refund cap and tool gate · no speculation · no competitor discussion · escalation path
-always reachable. What changed for these is prominence and trigger quality, not content.
+Refund cap and tool gate · no speculation · no competitor discussion · no apologies ·
+escalation path always reachable. What changed is prominence and, for escalation, the triggers (row 7).
 
 ## Added that the original lacked
 
 Uncertainty default with accountability · scope ladder · stale-marking of operational
-facts · challenge handling · "name your guess and proceed".
+facts · "name your guess and proceed" · two escalation triggers and
+the thread summary (row 7). The operator asked for none of these, so each is a proposal.
+
+## Open questions for the operator
+
+1. Who issues refunds of $50 or less? The original bars the tool for them and names no other
+   route. The recast's authority trigger sends them to `escalate`.
+2. What do checklist §A and script §B contain? They were not supplied. The recast drops them
+   unseen, and a needed step, such as an identity check, may have gone with them.
+3. Is 120 words a display limit or a preference? The recast treats it as a preference.
+4. Who writes in, and what do they use DataBridge for? The original never says, so the recast
+   cannot either, and sorting the rules does not make up for it.
+5. Rows 1, 2, 4, 7, 8, 10 and 12 loosen or replace a rule. Which should return as written?
 
 ## What this example deliberately does not claim
  
