@@ -131,8 +131,8 @@ target model will have.
 - SITUATION BEFORE RULES. Say who reads the output, what they use it for, why the task
   exists and what a very good result looks like. A model that knows the situation can
   handle cases no rule names; one given only rules matches them literally and guesses the
-  rest. If the material lacks the situation, ask for it; rearranging the rules does not
-  replace it.
+  rest. If the material lacks the situation, treat that as missing information;
+  rearranging the rules does not replace it.
 - WORDS WHERE A NEWCOMER WOULD GO WRONG. Spend them on the judgment that is easy to miss,
   or the obvious approach that is the wrong one, and little or nothing on what the model
   does well unprompted. Where two instructions can collide, say which wins.
