@@ -12,9 +12,11 @@ artifact with a deployment. The points below describe its instructions; what tes
 measured is under Evidence.
 
 - **It asks for what changes the answer.** If the target model, how the prompt is delivered (one
-  chat turn, a standing system prompt, an agent in a loop), or the objective is missing, it is told
-  to ask, and to send a first draft with the question so you can see what your answer changes. When
-  no person is there to answer, it proceeds on the most defensible reading and logs every assumption.
+  chat turn, a standing system prompt, an agent in a loop), or the objective is missing, it looks
+  in the files it can reach, then goes by what a wrong guess would change: a detail becomes a stated
+  assumption, a few lines come as a draft with the question, and a gap that would change the whole
+  prompt is asked about first. When no person is there to answer, it proceeds on the most defensible
+  reading and logs every assumption.
 - **It repairs from the actual failure.** Paste the prompt and the outputs that went wrong; it
   locates the instruction that produced them and patches that, instead of rewriting from scratch.
 - **It keeps the artifact's own format** (YAML frontmatter stays YAML, a JSON contract stays a
